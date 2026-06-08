@@ -1,0 +1,7 @@
+target/
+.idea/
+*.iml
+questrooms.db
+**/questrooms.db
+.tools/
+.DS_Store

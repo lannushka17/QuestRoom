@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane styleClass="app-shell" xmlns="http://javafx.com/javafx/11.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sab.questrooms.controller.MainController">
+   <top>
+      <VBox spacing="2.0" styleClass="topbar">
+         <children>
+            <HBox alignment="CENTER_LEFT">
+               <children>
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label styleClass="app-title" text="QuestRooms" />
+                        <Label styleClass="app-subtitle"
+                               text="Система управління квест-кімнатами: бронювання сеансів, облік підказок (Stack) та рейтинг команд" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <VBox alignment="CENTER_RIGHT" spacing="2.0">
+                     <children>
+                        <Label fx:id="currentUserLabel" styleClass="app-subtitle" text="Користувач: -" />
+                        <Label fx:id="currentRoleLabel" styleClass="app-subtitle" text="Роль: -" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+   <left>
+      <HBox fx:id="menuHost" styleClass="menu-host">
+         <children>
+            <Pane fx:id="indicatorLayer" prefWidth="4">
+               <children>
+                  <Region fx:id="menuIndicator" styleClass="menu-indicator" visible="false" />
+               </children>
+            </Pane>
+            <VBox fx:id="sidebar" styleClass="sidebar" HBox.hgrow="NEVER">
+               <children>
+                  <HBox styleClass="sidebar-header">
+                     <children>
+                        <Button mnemonicParsing="false" onAction="#toggleSidebar"
+                                styleClass="sidebar-toggle" text="≡" />
+                        <Label styleClass="sidebar-brand" text="Меню" />
+                     </children>
+                  </HBox>
+                  <Label styleClass="menu-section" text="ОСНОВНЕ" />
+                  <VBox styleClass="menu-box">
+                     <children>
+                        <ToggleButton fx:id="homeNav" mnemonicParsing="false" maxWidth="Infinity"
+                                      onAction="#showHome" styleClass="sidebar-item" text="Головна">
+                           <graphic>
+                              <Label styleClass="sidebar-icon" text="🏠" />
+                           </graphic>
+                        </ToggleButton>
+                        <ToggleButton fx:id="roomsNav" mnemonicParsing="false" maxWidth="Infinity"
+                                      onAction="#showRooms" styleClass="sidebar-item" text="Кімнати">
+                           <graphic>
+                              <Label styleClass="sidebar-icon" text="🔐" />
+                           </graphic>
+                        </ToggleButton>
+                        <ToggleButton fx:id="clientsNav" mnemonicParsing="false" maxWidth="Infinity"
+                                      onAction="#showClients" styleClass="sidebar-item" text="Клієнти">
+                           <graphic>
+                              <Label styleClass="sidebar-icon" text="👥" />
+                           </graphic>
+                        </ToggleButton>
+                        <ToggleButton fx:id="bookingsNav" mnemonicParsing="false" maxWidth="Infinity"
+                                      onAction="#showBookings" styleClass="sidebar-item" text="Бронювання">
+                           <graphic>
+                              <Label styleClass="sidebar-icon" text="📅" />
+                           </graphic>
+                        </ToggleButton>
+                        <ToggleButton fx:id="merchNav" mnemonicParsing="false" maxWidth="Infinity"
+                                      onAction="#showMerch" styleClass="sidebar-item" text="Мерч">
+                           <graphic>
+                              <Label styleClass="sidebar-icon" text="🛍" />
+                           </graphic>
+                        </ToggleButton>
+                     </children>
+                  </VBox>
+                  <Label styleClass="menu-section" text="АДМІНІСТРУВАННЯ" />
+                  <VBox styleClass="menu-box">
+                     <children>
+                        <ToggleButton fx:id="usersNav" mnemonicParsing="false" maxWidth="Infinity"
+                                      onAction="#showUsers" styleClass="sidebar-item" text="Користувачі">
+                           <graphic>
+                              <Label styleClass="sidebar-icon" text="👤" />
+                           </graphic>
+                        </ToggleButton>
+                        <ToggleButton fx:id="reportsNav" mnemonicParsing="false" maxWidth="Infinity"
+                                      onAction="#showReports" styleClass="sidebar-item" text="Звітність">
+                           <graphic>
+                              <Label styleClass="sidebar-icon" text="📊" />
+                           </graphic>
+                        </ToggleButton>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </left>
+   <center>
+      <StackPane fx:id="contentArea" styleClass="content-area">
+         <children>
+            <ScrollPane fx:id="homeContent" fitToWidth="true" hbarPolicy="NEVER"
+                        styleClass="content-scroll" vbarPolicy="AS_NEEDED">
+               <content>
+                  <VBox styleClass="home-wrap">
+                     <children>
+                        <VBox styleClass="hero-card" spacing="12.0">
+                           <children>
+                              <Label styleClass="hero-title"
+                                     text="Квест-кімнати — від бронювання до рейтингу команд"
+                                     wrapText="true" />
+                              <Label fx:id="welcomeLabel" styleClass="hero-text" wrapText="true" />
+                           </children>
+                        </VBox>
+                        <HBox alignment="CENTER" spacing="14.0">
+                           <children>
+                              <VBox HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" styleClass="metric-card">
+                                 <children>
+                                    <Label styleClass="metric-value" text="Stack" />
+                                    <Label styleClass="metric-title" text="Облік підказок LIFO" />
+                                 </children>
+                              </VBox>
+                              <VBox HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" styleClass="metric-card">
+                                 <children>
+                                    <Label styleClass="metric-value" text="7" />
+                                    <Label styleClass="metric-title" text="Модулів керування" />
+                                 </children>
+                              </VBox>
+                              <VBox HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" styleClass="metric-card">
+                                 <children>
+                                    <Label styleClass="metric-value" text="1" />
+                                    <Label styleClass="metric-title" text="Локальна база questrooms.db" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER" spacing="14.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <VBox HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" styleClass="feature-card">
+                                 <children>
+                                    <Label styleClass="feature-title" text="Бронювання сеансів" />
+                                    <Label styleClass="feature-text"
+                                           text="Клієнти, слоти ігор, контроль місткості та статуси бронювань."
+                                           wrapText="true" />
+                                 </children>
+                              </VBox>
+                              <VBox HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" styleClass="feature-card">
+                                 <children>
+                                    <Label styleClass="feature-title" text="Підказки (Stack)" />
+                                    <Label styleClass="feature-text"
+                                           text="Фіксація виданих підказок у структурі Stack під час проходження квесту."
+                                           wrapText="true" />
+                                 </children>
+                              </VBox>
+                              <VBox HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" styleClass="feature-card">
+                                 <children>
+                                    <Label styleClass="feature-title" text="Рейтинг команд" />
+                                    <Label styleClass="feature-text"
+                                           text="Звітність за часом проходження, експорт у CSV та аналітика завантаженості."
+                                           wrapText="true" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                  </VBox>
+               </content>
+            </ScrollPane>
+         </children>
+      </StackPane>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER" styleClass="footer-bar">
+         <children>
+            <Label styleClass="footer-label"
+                   text="QuestRooms · Система управління квест-кімнатами © 2026" />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>

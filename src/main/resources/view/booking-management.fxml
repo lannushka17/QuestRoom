@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sab.questrooms.controller.BookingManagementController">
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+   <top>
+      <VBox spacing="6.0">
+         <children>
+            <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Бронювання квестів" />
+            <Separator />
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <VBox spacing="12.0">
+         <padding>
+            <Insets bottom="8.0" left="0.0" right="0.0" top="10.0" />
+         </padding>
+         <children>
+            <GridPane hgap="10.0" vgap="10.0">
+               <columnConstraints>
+                  <ColumnConstraints minWidth="100.0" />
+                  <ColumnConstraints hgrow="ALWAYS" minWidth="260.0" />
+               </columnConstraints>
+               <children>
+                  <Label text="Клієнт:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                  <ComboBox fx:id="guestCombo" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                  <Label text="Слот гри:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                  <ComboBox fx:id="sessionCombo" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label text="Розмір команди:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                  <HBox alignment="CENTER_LEFT" spacing="12.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                     <children>
+                        <Spinner fx:id="partySpinner" />
+                     </children>
+                  </HBox>
+               </children>
+            </GridPane>
+            <Label fx:id="hintLabel" wrapText="true" />
+            <HBox spacing="10.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#handleBook" style="-fx-background-color: #E65100; -fx-text-fill: white;" text="Створити бронювання" />
+                  <Button mnemonicParsing="false" onAction="#handleVisit" text="Фіксація проходження" />
+                  <Button mnemonicParsing="false" onAction="#handleCancel" text="Скасувати вибране" />
+               </children>
+            </HBox>
+            <Label style="-fx-font-weight: bold;" text="Список бронювань" />
+            <TableView fx:id="table" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colId" prefWidth="55.0" text="№" />
+                  <TableColumn fx:id="colGuest" prefWidth="160.0" text="Клієнт" />
+                  <TableColumn fx:id="colEmail" prefWidth="200.0" text="E-mail" />
+                  <TableColumn fx:id="colTour" prefWidth="200.0" text="Квест" />
+                  <TableColumn fx:id="colStart" prefWidth="150.0" text="Час слоту" />
+                  <TableColumn fx:id="colParty" prefWidth="70.0" text="Команда" />
+                  <TableColumn fx:id="colStatus" prefWidth="100.0" text="Статус" />
+                  <TableColumn fx:id="colVisit" prefWidth="120.0" text="Проходження" />
+               </columns>
+            </TableView>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
